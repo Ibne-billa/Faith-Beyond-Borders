@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resources | Faith Beyond Borders</title>
+    
+    <link rel="icon" type="image/png" href="Faith Beyond Borders.png">
+    
+    <link rel="stylesheet" href="style.css">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        html { scroll-behavior: smooth; }
+        h1, h2, h3, h4, .percentage, blockquote, .label { font-family: 'Cinzel', serif !important; }
+        body, p, span, .nav-links a, small { font-family: 'Montserrat', sans-serif !important; }
+        
+        .resources-hero {
+            height: 50vh;
+            background: linear-gradient(rgba(6, 75, 50, 0.8), rgba(6, 75, 50, 0.9)), url('beautiful-cloudscape.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-align: center;
+        }
+        
+        .resources-hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+        }
+        
+        .resources-section {
+            padding: 100px 10%;
+            min-height: 60vh;
+        }
+        
+        .resources-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 40px;
+            margin-top: 60px;
+        }
+        
+        .resource-card {
+            background: white;
+            border: 1.5px solid var(--card-outline);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
+            text-decoration: none; /* Added to remove link underline */
+        }
+        
+        .resource-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--gold);
+            box-shadow: 0 20px 40px rgba(197, 160, 89, 0.2);
+        }
+        
+        .resource-thumbnail {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, var(--deep-green), var(--gold));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .resource-thumbnail::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.1);
+        }
+        
+        .resource-content {
+            padding: 30px;
+        }
+        
+        .resource-content h3 {
+            color: var(--deep-green);
+            margin-bottom: 10px;
+            font-size: 1.3rem;
+        }
+        
+        .resource-content p {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+        }
+        
+        .resource-type {
+            display: inline-block;
+            padding: 5px 15px;
+            background: rgba(197, 160, 89, 0.15);
+            color: var(--gold);
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        @media screen and (max-width: 768px) {
+            .resources-hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .resources-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="loader-wrapper">
+        <div class="loader"></div>
+        <div class="loader-text">FAITH BEYOND BORDERS</div>
+    </div>
+
+    <nav id="navbar">
+        <div class="nav-inner glass">
+            <div class="nav-logo">
+                <img src="Faith Beyond Borders.png" alt="FBB Logo">
+            </div>
+            
+            <div class="menu-toggle" id="mobile-menu">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+
+            <ul class="nav-links">
+                <li><a href="index.html#home">Home</a></li>
+                <li><a href="index.html#stats">2023 Census</a></li>
+                <li><a href="index.html#faiths">Major Faiths</a></li>
+                <li><a href="index.html#communities">Communities</a></li>
+                <li><a href="index.html#vision">The Vision</a></li>
+                <li><a href="uploads.html">Resources</a></li>
+            </ul>
+        </div>
+    </nav>
+    <header id="home" class="hero">
+        <div class="hero-image" style="background-image: url('beautiful-cloudscape.jpg');"></div>
+        <div class="hero-content">
+            <h1 class="fade-in">Resources & Documents</h1>
+            <p class="fade-in">Access Educational Materials and Research Papers</p>
+        </div>
+    </header>
+
+    <section class="resources-section">
+        <div class="section-title">
+            <span>Library</span>
+            <h2>Available Resources</h2>
+        </div>
+        
+        <div class="resources-grid">
+            <a href="https://docs.google.com/document/d/YOUR_DOCUMENT_ID_1/view" target="_blank" class="resource-card">
+                <div class="resource-thumbnail">📄</div>
+                <div class="resource-content">
+                    <h3>Doc 1</h3>
+                    <p>hi</p>
+                    <span class="resource-type">Google Docs</span>
+                </div>
+            </a>
+            
+            <a href="https://drive.google.com/file/d/YOUR_FILE_ID_1/view" target="_blank" class="resource-card">
+                <div class="resource-thumbnail">📊</div>
+                <div class="resource-content">
+                    <h3>Doc 2</h3>
+                    <p>hi</p>
+                    <span class="resource-type">PDF</span>
+                </div>
+            </a>
+            
+            <a href="https://docs.google.com/document/d/YOUR_DOCUMENT_ID_2/view" target="_blank" class="resource-card">
+                <div class="resource-thumbnail">🏛️</div>
+                <div class="resource-content">
+                    <h3>Doc 3</h3>
+                    <p>hi</p>
+                    <span class="resource-type">Google Docs</span>
+                </div>
+            </a>
+            
+            <a href="https://drive.google.com/file/d/YOUR_FILE_ID_2/view" target="_blank" class="resource-card">
+                <div class="resource-thumbnail">📜</div>
+                <div class="resource-content">
+                    <h3>Doc 4</h3>
+                    <p>hi</p>
+                    <span class="resource-type">PDF</span>
+                </div>
+            </a>
+            
+            <a href="https://docs.google.com/presentation/d/YOUR_PRESENTATION_ID/view" target="_blank" class="resource-card">
+                <div class="resource-thumbnail">📽️</div>
+                <div class="resource-content">
+                    <h3>Doc 5</h3>
+                    <p>hi</p>
+                    <span class="resource-type">Slides</span>
+                </div>
+            </a>
+            
+            <a href="https://drive.google.com/file/d/YOUR_FILE_ID_3/view" target="_blank" class="resource-card">
+                <div class="resource-thumbnail">🔍</div>
+                <div class="resource-content">
+                    <h3>Doc 6</h3>
+                    <p>hi</p>
+                    <span class="resource-type">PDF</span>
+                </div>
+            </a>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Faith Beyond Borders. Website Built by <a href="https://www.instagram.com/waleed._fr/"> Waleed Ajmal.</a></p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

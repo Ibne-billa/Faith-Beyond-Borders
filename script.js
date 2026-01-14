@@ -1,3 +1,11 @@
+// Page Loader Logic
+window.addEventListener('load', () => {
+    const loader = document.querySelector('#loader-wrapper');
+    setTimeout(() => {
+        loader.classList.add('loader-hidden');
+    }, 500); 
+});
+
 // Mobile Menu Toggle
 const menu = document.querySelector('#mobile-menu');
 const menuLinks = document.querySelector('.nav-links');
@@ -5,6 +13,13 @@ const menuLinks = document.querySelector('.nav-links');
 menu.addEventListener('click', () => {
     menu.classList.toggle('is-active');
     menuLinks.classList.toggle('active');
+    
+    // Prevent background scrolling when menu is open
+    if (menuLinks.classList.contains('active')) {
+        document.body.style.overflow = 'hidden';
+    } else {
+        document.body.style.overflow = 'initial';
+    }
 });
 
 // Closing menu on link click
@@ -12,12 +27,12 @@ document.querySelectorAll('.nav-links a').forEach(link => {
     link.addEventListener('click', () => {
         menu.classList.remove('is-active');
         menuLinks.classList.remove('active');
+        document.body.style.overflow = 'initial';
     });
 });
 
 // Counter Animation logic
 const counters = document.querySelectorAll('.counter');
-
 const counterObserver = new IntersectionObserver((entries, observer) => {
     entries.forEach(entry => {
         if(entry.isIntersecting) {
